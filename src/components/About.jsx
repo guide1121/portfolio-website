@@ -131,11 +131,97 @@ export default function About({ prefersReduced }) {
       ════════════════════════════════════ */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 mt-10">
         
-        {/* Grid 3 คอลัมน์ที่ถอดแบบมาจาก MinimalistHero */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-center min-h-[60vh] relative">
+        {/* Grid ที่รองรับ Responsive และรักษาตำแหน่งเดิมบน Desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-x-12 md:gap-y-6 items-center min-h-[60vh] relative">
           
-          {/* คอลัมน์ที่ 1: ข้อมูลตัวตน, Quote, Bio (ด้านซ้าย) */}
-          <div className="order-2 md:order-1 flex flex-col gap-6 z-20">
+          {/* 1. หัวข้อ "ABOUT ME." (บนมือถือแสดงบนสุด) */}
+          <div className="order-1 md:order-none md:col-start-3 md:row-start-1 md:self-end flex items-center justify-center md:justify-start z-20">
+            <motion.h1
+              initial={prefersReduced ? {} : { opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="text-6xl font-extrabold text-center md:text-left tracking-tighter uppercase leading-none md:text-7xl lg:text-8xl"
+              style={{
+                fontFamily: "'Kanit', sans-serif",
+                background: 'linear-gradient(180deg, var(--ink) 0%, var(--ink-muted) 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                userSelect: 'none',
+              }}
+            >
+              ABOUT
+              <br />
+              <span style={{ color: 'var(--accent)', WebkitTextFillColor: 'initial' }}>ME.</span>
+            </motion.h1>
+          </div>
+
+          {/* 2. รูปโปรไฟล์พร้อมวงกลมสีทองด้านหลัง (บนมือถือแสดงลำดับที่สอง) */}
+          <div className="order-2 md:order-none md:col-start-2 md:row-start-1 md:row-span-2 flex justify-center items-center h-full relative py-8 md:py-0">
+            {/* วงกลมสีทอง/สีเหลืองขนาดใหญ่ด้านหลังรูปภาพ */}
+            <motion.div
+              initial={prefersReduced ? {} : { scale: 0.8, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+              className="absolute z-0 h-[260px] w-[260px] rounded-full opacity-80 blur-[2px] md:h-[320px] md:w-[320px] lg:h-[380px] lg:w-[380px]"
+              style={{
+                background: 'linear-gradient(135deg, var(--accent) 0%, rgba(234, 179, 8, 0.45) 100%)',
+                boxShadow: '0 0 40px rgba(234, 179, 8, 0.25)',
+              }}
+            />
+
+            {/* รูปภาพผู้ใช้ในกรอบลอยตัว */}
+            <motion.div
+              initial={prefersReduced ? {} : { opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+              onViewportEnter={() => setInView(true)}
+              className="relative z-10 w-[200px] md:w-[240px] lg:w-[280px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl"
+              style={{
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+              }}
+            >
+              <motion.img
+                src={myPic}
+                alt="Guide — Naphat Phoruang"
+                className="w-full h-[110%] object-cover object-top block"
+                style={{
+                  y: prefersReduced ? 0 : imgY,
+                  filter: 'grayscale(1) brightness(1.05) contrast(1.02)',
+                }}
+              />
+              {/* grid texture */}
+              <div aria-hidden="true" className="absolute inset-0 pointer-events-none opacity-18" style={{
+                backgroundImage: `
+                  linear-gradient(var(--border) 1px, transparent 1px),
+                  linear-gradient(90deg, var(--border) 1px, transparent 1px)
+                `,
+                backgroundSize: '20px 20px',
+              }} />
+              
+              {/* floating badge */}
+              <motion.div
+                animate={prefersReduced ? {} : { y: [0, -5, 0] }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute top-4 right-4 text-black px-2.5 py-1 text-[9px] md:text-[10px] font-bold tracking-[0.14em] uppercase rounded-full shadow-md z-20"
+                style={{
+                  background: 'var(--accent)',
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                }}
+              >
+                Mahidol U
+              </motion.div>
+              
+              {/* bottom fade */}
+              <div className="absolute bottom-0 left-0 right-0 h-[30%] bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+            </motion.div>
+          </div>
+
+          {/* 3. ข้อมูลตัวตน, Quote, Bio (บนมือถือแสดงลำดับที่สาม) */}
+          <div className="order-3 md:order-none md:col-start-1 md:row-start-1 md:row-span-2 flex flex-col gap-6 z-20">
             {/* Name */}
             <Appear delay={0.1} prefersReduced={prefersReduced}>
               <p style={{
@@ -214,140 +300,57 @@ export default function About({ prefersReduced }) {
             </Appear>
           </div>
 
-          {/* คอลัมน์ที่ 2: รูปโปรไฟล์พร้อมวงกลมสีทองด้านหลัง (ตรงกลาง) */}
-          <div className="order-1 md:order-2 flex justify-center items-center h-full relative py-8 md:py-0">
-            {/* วงกลมสีทอง/สีเหลืองขนาดใหญ่ด้านหลังรูปภาพ (ตามดีไซน์ของ MinimalistHero) */}
-            <motion.div
-              initial={prefersReduced ? {} : { scale: 0.8, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-              className="absolute z-0 h-[260px] w-[260px] rounded-full opacity-80 blur-[2px] md:h-[320px] md:w-[320px] lg:h-[380px] lg:w-[380px]"
+          {/* 4. GitHub Contribution (บนมือถือแสดงล่างสุด) */}
+          <Appear 
+            delay={0.4} 
+            prefersReduced={prefersReduced} 
+            className="order-4 md:order-none md:col-start-3 md:row-start-2 md:self-start z-20 w-full"
+          >
+            <div 
+              className="border border-[var(--border)] rounded-[var(--radius)] p-4 md:p-5 w-full shadow-lg"
               style={{
-                background: 'linear-gradient(135deg, var(--accent) 0%, rgba(234, 179, 8, 0.45) 100%)',
-                boxShadow: '0 0 40px rgba(234, 179, 8, 0.25)',
-              }}
-            />
-
-            {/* รูปภาพผู้ใช้ในกรอบลอยตัว */}
-            <motion.div
-              initial={prefersReduced ? {} : { opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
-              onViewportEnter={() => setInView(true)}
-              className="relative z-10 w-[200px] md:w-[240px] lg:w-[280px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl"
-              style={{
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(0,0,0,0.25)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
               }}
             >
-              <motion.img
-                src={myPic}
-                alt="Guide — Naphat Phoruang"
-                className="w-full h-[110%] object-cover object-top block"
-                style={{
-                  y: prefersReduced ? 0 : imgY,
-                  filter: 'grayscale(1) brightness(1.05) contrast(1.02)',
-                }}
-              />
-              {/* grid texture */}
-              <div aria-hidden="true" className="absolute inset-0 pointer-events-none opacity-18" style={{
-                backgroundImage: `
-                  linear-gradient(var(--border) 1px, transparent 1px),
-                  linear-gradient(90deg, var(--border) 1px, transparent 1px)
-                `,
-                backgroundSize: '20px 20px',
-              }} />
-              
-              {/* floating badge */}
-              <motion.div
-                animate={prefersReduced ? {} : { y: [0, -5, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute top-4 right-4 text-black px-2.5 py-1 text-[9px] md:text-[10px] font-bold tracking-[0.14em] uppercase rounded-full shadow-md z-20"
-                style={{
-                  background: 'var(--accent)',
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                }}
-              >
-                Mahidol U
-              </motion.div>
-              
-              {/* bottom fade */}
-              <div className="absolute bottom-0 left-0 right-0 h-[30%] bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
-            </motion.div>
-          </div>
-
-          {/* คอลัมน์ที่ 3: หัวข้ออักษรหนาขนาดใหญ่ "ABOUT ME." และ GitHub Contribution (ด้านขวา) */}
-          <div className="order-3 z-20 flex flex-col justify-center gap-6 md:gap-8 w-full">
-            <div className="flex items-center justify-center md:justify-start">
-              <motion.h1
-                initial={prefersReduced ? {} : { opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="text-6xl font-extrabold text-center md:text-left tracking-tighter uppercase leading-none md:text-7xl lg:text-8xl"
-                style={{
-                  fontFamily: "'Kanit', sans-serif",
-                  background: 'linear-gradient(180deg, var(--ink) 0%, var(--ink-muted) 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  userSelect: 'none',
-                }}
-              >
-                ABOUT
-                <br />
-                <span style={{ color: 'var(--accent)', WebkitTextFillColor: 'initial' }}>ME.</span>
-              </motion.h1>
-            </div>
-
-            <Appear delay={0.4} prefersReduced={prefersReduced} className="w-full">
               <div 
-                className="border border-[var(--border)] rounded-[var(--radius)] p-4 md:p-5 w-full shadow-lg"
-                style={{
-                  background: 'rgba(0,0,0,0.25)',
-                  backdropFilter: 'blur(12px)',
-                  WebkitBackdropFilter: 'blur(12px)',
-                }}
+                style={{ 
+                  overflowX: 'auto', 
+                  width: '100%', 
+                  paddingBottom: '4px',
+                  scrollbarWidth: 'none',
+                  msOverflowStyle: 'none',
+                }} 
+                className="[&::-webkit-scrollbar]:hidden"
               >
-                <div 
-                  style={{ 
-                    overflowX: 'auto', 
-                    width: '100%', 
-                    paddingBottom: '4px',
-                    scrollbarWidth: 'none',
-                    msOverflowStyle: 'none',
-                  }} 
-                  className="[&::-webkit-scrollbar]:hidden"
-                >
-                  <GithubCalendar 
-                    username="guide1121" 
-                    variant="city-lights" 
-                    colorSchema="blue" 
-                    showTotal={false} 
-                  />
-                </div>
-                <div className="flex justify-between items-center text-xs mt-4 text-[var(--ink-muted)]">
-                  <span className="flex items-center gap-2 font-medium">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    GitHub Activity
-                  </span>
-                  <a 
-                    href="https://github.com/guide1121" 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="hover:underline transition-all duration-200 font-semibold"
-                    style={{ 
-                      color: 'var(--accent)',
-                      textDecoration: 'none', 
-                    }} 
-                  >
-                    @guide1121 →
-                  </a>
-                </div>
+                <GithubCalendar 
+                  username="guide1121" 
+                  variant="city-lights" 
+                  colorSchema="blue" 
+                  showTotal={false} 
+                />
               </div>
-            </Appear>
-          </div>
+              <div className="flex justify-between items-center text-xs mt-4 text-[var(--ink-muted)]">
+                <span className="flex items-center gap-2 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  GitHub Activity
+                </span>
+                <a 
+                  href="https://github.com/guide1121" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="hover:underline transition-all duration-200 font-semibold"
+                  style={{ 
+                    color: 'var(--accent)',
+                    textDecoration: 'none', 
+                  }} 
+                >
+                  @guide1121 →
+                </a>
+              </div>
+            </div>
+          </Appear>
 
         </div>
 
