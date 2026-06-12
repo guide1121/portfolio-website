@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════
+   DARK TECH MINIMALIST — COLOR SYSTEM
+═══════════════════════════════════════ */
+:root {
+  /* Background layers */
+  --bg:            #0A0A0F;   /* near-black, cold tint */
+  --bg-card:       #0F0F17;   /* slightly lighter surface */
+  --bg-navbar:     rgba(10, 10, 15, 0.8);
+  --surface:       #14141E;   /* card/panel surfaces */
+  --surface-hover: #1A1A28;
+
+  /* Text */
+  --ink:           #EAEAF0;   /* near-white */
+  --ink-muted:     #6E6E8A;   /* muted purple-gray */
+  --ink-dim:       #3A3A52;   /* very dim, for line numbers etc */
+  --ink-faint:     #2A2A3E;   /* dividers */
+
+  /* Border */
+  --border:        #1E1E30;
+  --border-bright: #2E2E48;
+
+  /* Accent — electric cyan/teal */
+  --accent:          #00D4FF;  /* primary electric cyan */
+  --accent-dim:      rgba(0, 212, 255, 0.25);
+  --accent-surface:  rgba(0, 212, 255, 0.06);
+  --accent-soft:     rgba(0, 212, 255, 0.12);
+
+  /* Secondary accent — violet */
+  --accent-secondary: #7C3AED;
+  --accent-sec-dim:   rgba(124, 58, 237, 0.2);
+
+  /* Radius */
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   22px;
+  --radius-pill: 9999px;
+
+  /* View Transition Timing Functions */
+  --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --expo-in: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+/* ═══════════════════════════════════════
+   LIGHT TECH MINIMALIST — COLOR SYSTEM
+   ═══════════════════════════════════════ */
+.light {
+  /* Background layers */
+  --bg:            #F8F9FA;   /* light gray-white */
+  --bg-card:       #FFFFFF;   /* pure white */
+  --bg-navbar:     rgba(248, 249, 250, 0.8);
+  --surface:       #F1F3F5;   /* light surface */
+  --surface-hover: #E9ECEF;
+
+  /* Text */
+  --ink:           #1A1A24;   /* dark gray text */
+  --ink-muted:     #6C757D;   /* muted gray */
+  --ink-dim:       #ADB5BD;   /* dim gray */
+  --ink-faint:     #E9ECEF;   /* light dividers */
+
+  /* Border */
+  --border:        #DEE2E6;
+  --border-bright: #CED4DA;
+
+  /* Accent — teal/cyan darker for readability on light background */
+  --accent:          #00809C;   
+  --accent-dim:      rgba(0, 128, 156, 0.2);
+  --accent-surface:  rgba(0, 128, 156, 0.05);
+  --accent-soft:     rgba(0, 128, 156, 0.1);
+
+  /* Secondary accent — violet */
+  --accent-secondary: #6D28D9;
+  --accent-sec-dim:   rgba(109, 40, 217, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+@media (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes float {
+  0%, 100% { transform: translateY(-8px); }
+  50%       { transform: translateY(8px); }
+}
+
+@keyframes drawUnderline {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* ── Navbar link underline ── */
+.menu-link-text {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-link-text::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.menu-link-text:hover::after {
+  transform: scaleX(1);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+}
